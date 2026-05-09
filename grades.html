@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Calificación - Evaluación Cloud</title>
+    <meta name="description" content="Plataforma interactiva para evaluar sustentaciones técnicas y proyectos de arquitectura en la nube.">
+    <link rel="stylesheet" href="grades.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Evaluación de Estudiantes</h1>
+            <p class="subtitle">Arquitectura de Nube & Sustentación Técnica</p>
+        </header>
+
+        <section class="card">
+            <div class="input-group">
+                <div class="field">
+                    <label for="student-name">Nombre del Equipo</label>
+                    <input type="text" id="student-name" placeholder="Ej: Equipo Alpha">
+                </div>
+                <div class="field">
+                    <label for="evaluation-date">Fecha</label>
+                    <input type="text" id="evaluation-date" readonly>
+                </div>
+            </div>
+
+            <div class="section-title">
+                <label>1. Integrantes (Sustentación Individual - 50%)</label>
+                <div style="display: flex; gap: 1rem; align-items: center;">
+                    <label style="font-size: 0.7rem;">Cantidad:</label>
+                    <input type="number" id="student-count" value="1" min="1" max="10" 
+                           style="width: 60px; padding: 0.3rem;" oninput="updateStudentCount(this.value)">
+                    <button class="btn-add" onclick="addStudent()">+ Individual</button>
+                </div>
+            </div>
+            <div id="student-list" class="student-list">
+                <!-- Students injected here -->
+            </div>
+        </section>
+
+        <section class="card">
+            <div class="section-title">
+                <label>Componentes Grupales (50%)</label>
+            </div>
+            <div class="rubric-grid" id="rubric-container">
+                <!-- Items will be injected by JavaScript -->
+            </div>
+        </section>
+
+        <section class="card" id="results-card" style="display: none;">
+            <div class="section-title">
+                <label>Resumen de Calificaciones</label>
+            </div>
+            <table class="results-table">
+                <thead>
+                    <tr>
+                        <th>Nombre</th>
+                        <th>Sustentación (50%)</th>
+                        <th>Grupal (50%)</th>
+                        <th>Total</th>
+                    </tr>
+                </thead>
+                <tbody id="results-body">
+                    <!-- Results injected here -->
+                </tbody>
+            </table>
+        </section>
+
+        <div class="final-grade-card">
+            <div>
+                <span class="grade-label">Calificación Final</span>
+                <p id="grade-status" style="font-size: 0.9rem; opacity: 0.8;">Cálculo en tiempo real</p>
+            </div>
+            <div class="grade-value" id="final-score">0.0</div>
+        </div>
+
+        <div class="actions">
+            <button class="btn-primary" onclick="exportData()">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                Exportar Resumen
+            </button>
+            <button class="btn-secondary" onclick="resetForm()">
+                Reiniciar
+            </button>
+        </div>
+    </div>
+
+    <script src="https://cdn.sheetjs.com/xlsx-latest/package/dist/xlsx.full.min.js"></script>
+    <script src="grades.js"></script>
+</body>
+</html>
